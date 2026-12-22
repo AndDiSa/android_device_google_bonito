@@ -1,0 +1,28 @@
+type elk_usb_suspend, domain;
+type elk_usb_suspend_exec, exec_type, vendor_file_type, file_type;
+
+# Domain Transition from init
+init_daemon_domain(elk_usb_suspend)
+
+# Shell Interpreter & Toybox Tools (sh, cat, echo, sleep, tr, nc)
+allow elk_usb_suspend vendor_shell_exec:file rx_file_perms;
+allow elk_usb_suspend vendor_toolbox_exec:file rx_file_perms;
+allow elk_usb_suspend toolbox_exec:file rx_file_perms;
+
+# USB & Sysfs Access (Read vendor/product IDs, write to unbind/bind)
+allow elk_usb_suspend sysfs:dir r_dir_perms;
+allow elk_usb_suspend sysfs:file rw_file_perms;
+allow elk_usb_suspend sysfs_usb:dir r_dir_perms;
+allow elk_usb_suspend sysfs_usb:file rw_file_perms;
+
+# Type-C port control (cut/restore VBUS power via /sys/class/typec)
+r_dir_file(elk_usb_suspend, sysfs_usb_c)
+allow elk_usb_suspend sysfs_usb_c:file rw_file_perms;
+allow elk_usb_suspend sysfs_msm_subsys:dir search;
+
+# Networking permissions for local TCP socket (127.0.0.1)
+net_domain(elk_usb_suspend)
+allow elk_usb_suspend self:capability net_raw;
+
+# Kernel Logging (allows echo "..." > /dev/kmsg for dmesg debugging)
+allow elk_usb_suspend kmsg_device:chr_file { w_file_perms ioctl };

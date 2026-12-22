@@ -16,7 +16,14 @@
 
 import /vendor/etc/init/hw/init.${ro.boot.hardware.platform}.rc
 
+service ir_dongle_monitor /vendor/bin/ir_dongle_power_monitor.sh
+    class main
+    user root
+    group root inet
+    disabled
+
 on property:sys.boot_completed=1
     # HardwareInfo needs to be able to read display info
     chmod 444 /sys/devices/platform/soc/soc:qcom,dsi-display@51/panel_info/panel0/serial_number
     chmod 444 /sys/devices/platform/soc/soc:qcom,dsi-display@51/panel_info/panel0/panel_vendor_name
+    start ir_dongle_monitor

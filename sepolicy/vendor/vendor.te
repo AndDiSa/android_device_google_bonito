@@ -1,0 +1,6 @@
+# Allow the domain to execute the vendor shell
+allow elk_usb_suspend vendor_shell_exec:file { rx_file_perms entrypoint };
+
+# Allow the domain to run toolbox/toybox commands (ls, cat, echo)
+allow elk_usb_suspend vendor_toolbox_exec:file rx_file_perms;
+

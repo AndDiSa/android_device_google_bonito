@@ -65,3 +65,7 @@ PRODUCT_PROPERTY_OVERRIDES += \
 # Add white point compensated coefficient
 PRODUCT_PROPERTY_OVERRIDES += \
     vendor.display.adaptive_white_coefficient=0.0031,0.5535,-87.498,0.0031,0.5535,-87.498,0.0031,0.5535,-87.498
+
+# IR Blaster Dongle Power Manager
+PRODUCT_COPY_FILES += \
+    device/google/bonito/ir_dongle_power_monitor.sh:$(TARGET_COPY_OUT_VENDOR)/bin/ir_dongle_power_monitor.sh
